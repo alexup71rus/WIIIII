@@ -28,10 +28,17 @@ enum BuiltIn: String, CaseIterable, Identifiable, Codable {
         }
     }
 
+    static func resourceRoot(in directory: URL) -> URL? {
+        // SwiftPM can expose the copied Resources directory itself or its parent.
+        [directory.appendingPathComponent("Resources"), directory].first {
+            FileManager.default.fileExists(atPath: $0.appendingPathComponent(arch.path).path)
+        }
+    }
+
     static let resources: URL = {
-        let root = Bundle.main.resourceURL!.appendingPathComponent("Resources")
-        if FileManager.default.fileExists(atPath: root.appendingPathComponent(BuiltIn.arch.path).path) { return root }
-        return Bundle.module.resourceURL!.appendingPathComponent("Resources")
+        if let root = Bundle.main.resourceURL.flatMap(resourceRoot) { return root }
+        let module = Bundle.module
+        return module.resourceURL.flatMap(resourceRoot) ?? resourceRoot(in: module.bundleURL) ?? module.bundleURL
     }()
     static let extras = allCases.filter { $0 != .arch }
     private var folder: URL { self == .arch ? Self.resources : ModelPack.folder }

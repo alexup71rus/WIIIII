@@ -4,6 +4,15 @@ import XCTest
 @testable import WIIIII
 
 final class LibraryTests: XCTestCase {
+    func testResourceDirectoryAndItsParentResolveToSameDemo() throws {
+        let directory = BuiltIn.resources
+        for root in [directory, directory.deletingLastPathComponent()] {
+            let resolved = try XCTUnwrap(BuiltIn.resourceRoot(in: root))
+            XCTAssertEqual(resolved.path, directory.path)
+            XCTAssertTrue(FileManager.default.fileExists(atPath: resolved.appendingPathComponent("Models.json").path))
+        }
+    }
+
     func testGestureGroupsAndSymbols() {
         let actions = Gesture.Group.allCases.flatMap(\.actions)
         XCTAssertEqual(actions.count, 24)
