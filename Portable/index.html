@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>WIIIII</title>
+  <link rel="stylesheet" href="./ui.css">
+  <script type="module" src="./ui.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h2l2-5v10l3-14v18l3-15v12l3-9v6l3-3h4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.3-3 4m.1 3h.01"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v3M3 19l3-8h14a1 1 0 0 1 1 1v1M3 19h9m6-4v6m-3-3h6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01m4 0h.01m4 0h.01" stroke-width="2.8"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5.5a1 1 0 0 1 1.5-.9l11 6.5a1 1 0 0 1 0 1.8l-11 6.5a1 1 0 0 1-1.5-.9z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M20 8h1v12H7v-1M3 8h14"/></symbol>
+    <symbol id="i-parameters" viewBox="0 0 24 24"><path d="M3 6h9m4 0h5M3 12h3m4 0h11M3 18h12m4 0h2M12 4v4m-2 2v4m5 2v4"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.1 15.1 4.7 4.7M8 10.5h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.1 15.1 4.7 4.7M8 10.5h5m-2.5-2.5v5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12 4 4 8-8"/></symbol>
+  </svg>
+
+  <main class="workspace">
+    <section class="stage" aria-label="Предпросмотр модели">
+      <div id="preview" class="preview"></div>
+      <div id="stage-message" class="stage-message" role="status">Загрузка модели…</div>
+      <div id="scene-status" class="scene-status">
+        <span class="status-dot"></span>
+        <span id="status-label">Загрузка</span>
+      </div>
+      <div class="zoom" aria-label="Масштаб предпросмотра">
+        <button id="zoom-out" type="button" class="icon-button" aria-label="Уменьшить" title="Уменьшить"><svg><use href="#i-minus"/></svg></button>
+        <input id="zoom" type="range" min="0.7" max="3" step="0.01" value="1" aria-label="Масштаб предпросмотра">
+        <button id="zoom-in" type="button" class="icon-button" aria-label="Увеличить" title="Увеличить"><svg><use href="#i-plus"/></svg></button>
+        <button id="zoom-value" type="button" class="zoom-value" title="Сбросить масштаб">100%</button>
+      </div>
+    </section>
+
+    <aside class="inspector" aria-label="Управление персонажем">
+      <header class="inspector-header">
+        <div class="brand"><div class="brand-icon"><svg><use href="#i-wave"/></svg></div><h1>WIIIII</h1></div>
+        <button id="help" type="button" class="icon-button" aria-label="Как добавить свою модель" title="Как добавить свою модель"><svg><use href="#i-help"/></svg></button>
+      </header>
+
+      <div class="inspector-scroll">
+        <section class="model-section" aria-label="Модель">
+          <div class="model-heading">
+            <div class="model-title">
+              <button id="open-gallery" type="button" class="model-picker" title="Выбрать персонажа">
+                <span id="model-name">Arch-chan</span><svg><use href="#i-chevron"/></svg>
+              </button>
+              <p id="model-meta" class="muted">Live2D</p>
+            </div>
+            <button type="button" id="open-file" class="icon-button" aria-label="Открыть модель" title="Открыть модель…"><svg><use href="#i-folder"/></svg></button>
+            <details id="model-menu" class="model-menu">
+              <summary class="icon-button" aria-label="Меню модели" title="Меню модели"><svg><use href="#i-more"/></svg></summary>
+              <div class="menu-items">
+                <button id="menu-file" type="button">Открыть модель…</button>
+                <button id="menu-reload" type="button">Перечитать файлы</button>
+                <button id="menu-arch" type="button">Вернуть Arch-chan</button>
+              </div>
+            </details>
+          </div>
+          <div class="model-buttons">
+            <button id="run" type="button" class="button primary" disabled><svg><use id="run-icon" href="#i-play"/></svg><span id="run-label">Запустить</span></button>
+            <button id="desktop" type="button" class="button soft" disabled aria-pressed="false"><svg><use href="#i-desktop"/></svg><span id="desktop-label">На экран</span></button>
+          </div>
+          <p id="model-warnings" class="notice" hidden></p>
+          <p id="studio-error" class="notice" role="alert" hidden></p>
+        </section>
+
+        <section aria-labelledby="gestures-title" class="actions">
+          <div class="section-heading">
+            <h2 id="gestures-title">Действия</h2>
+            <span id="gesture-count" class="muted"></span>
+            <button id="reset" type="button" class="text-button">Сбросить</button>
+          </div>
+          <div id="gesture-groups" class="segments" role="group" aria-label="Группа действий"></div>
+          <div id="gestures" class="gesture-grid"></div>
+          <label id="expressions-row" class="setting-row" hidden>Выражение
+            <select id="expression" class="select"><option value="">По умолчанию</option></select>
+          </label>
+          <div class="setting-row">
+            <button id="show-parameters" type="button" class="text-button" disabled><svg><use href="#i-parameters"/></svg>Параметры</button>
+            <select id="clip" class="select" aria-label="Клипы модели" hidden><option value="">Клипы модели</option></select>
+          </div>
+        </section>
+
+        <section class="character-settings" aria-label="Движение и отслеживание">
+          <div class="physics">
+            <div id="physics-row" class="setting-row" hidden>
+              <label class="section-label" for="physics">Физика</label>
+              <input id="physics" type="range" min="0" max="2" step="0.01" value="1" aria-label="Сила физики">
+              <button id="physics-value" type="button" class="text-button numeric" title="Вернуть 100%">100%</button>
+            </div>
+            <p id="physics-description" class="muted small"></p>
+          </div>
+          <label class="setting-row switch-row">Движения в покое<input id="idle" type="checkbox" class="switch" role="switch" checked></label>
+          <label class="setting-row switch-row">Следить за курсором<input id="follow" type="checkbox" class="switch" role="switch" checked></label>
+          <label class="setting-row switch-row">
+            <span>Мимика с камеры<span id="camera-status" class="muted small camera-detail" role="status" hidden></span></span>
+            <input id="camera" type="checkbox" class="switch" role="switch" disabled>
+          </label>
+        </section>
+
+        <section class="display-settings" aria-label="Отображение">
+          <div class="setting-row">
+            <span>Частота кадров</span>
+            <div id="fps" class="segments fps" role="group" aria-label="Частота кадров">
+              <button type="button" data-fps="24" aria-pressed="false">24</button>
+              <button type="button" data-fps="30" aria-pressed="true">30</button>
+              <button type="button" data-fps="60" aria-pressed="false">60</button>
+            </div>
+          </div>
+          <div id="overlay-settings" class="overlay-settings" hidden>
+            <div class="setting-row">
+              <label for="height">Высота на экране</label>
+              <input id="height" type="range" min="180" max="840" step="1" value="440">
+              <output id="height-value" class="numeric" for="height">440</output>
+            </div>
+            <label class="setting-row switch-row">Пропускать клики<input id="click-through" type="checkbox" class="switch" role="switch"></label>
+            <p id="overlay-hint" class="muted small">Перетаскивайте персонажа мышью.</p>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="gallery" class="gallery">
+    <header class="dialog-header">
+      <h2>Модели</h2>
+      <button id="gallery-file" type="button" class="button primary">Открыть файл…</button>
+      <form method="dialog"><button class="icon-button close-button" aria-label="Закрыть" title="Закрыть"><svg><use href="#i-close"/></svg></button></form>
+    </header>
+    <div id="gallery-cards" class="gallery-cards"></div>
+    <p id="download-description" class="download-description" role="status" hidden></p>
+    <footer class="dialog-footer">
+      <p class="muted">Чтобы добавить свою модель, распакуйте архив и откройте файл .model3.json. Оставьте текстуры и .moc3 в папке модели.</p>
+    </footer>
+  </dialog>
+
+  <dialog id="parameters" class="parameters">
+    <header class="dialog-header">
+      <h2>Параметры</h2>
+      <button id="reset-parameters" type="button" class="text-button">Сбросить</button>
+      <form method="dialog"><button class="icon-button close-button" aria-label="Закрыть" title="Закрыть"><svg><use href="#i-close"/></svg></button></form>
+    </header>
+    <p class="muted">Ползунок фиксирует значение до сброса.</p>
+    <div id="parameter-list" class="parameter-list"></div>
+  </dialog>
+
+  <dialog id="guide" class="guide">
+    <header class="dialog-header">
+      <h2>Своя модель Live2D</h2>
+      <form method="dialog"><button class="icon-button close-button" aria-label="Закрыть" title="Закрыть"><svg><use href="#i-close"/></svg></button></form>
+    </header>
+    <ol>
+      <li>Нарисуйте персонажа в PSD. Разнесите по слоям зрачки, веки, рот, волосы и тело. Дорисуйте скрытые края.</li>
+      <li>В Cubism Editor назначьте сетки и деформеры, настройте повороты головы, глаза и рот. Сохраните проект .cmo3.</li>
+      <li>Экспортируйте MOC3 для приложения. Нажмите «Открыть модель» и выберите .model3.json. Оставьте текстуры и .moc3 рядом в исходной структуре.</li>
+    </ol>
+    <p class="muted">Программа читает файлы на месте. После правок выберите «Перечитать файлы» в меню модели.</p>
+    <button type="button" id="guide-link" class="text-button" data-link="guide" hidden>Руководство по экспорту ↗</button>
+  </dialog>
+</body>
+</html>

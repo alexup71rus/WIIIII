@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.moc3 binary
+*.png binary
+*.ico binary
+*.gif binary
+Sources/PurismCore/include/PurismCoreBundle.h -text linguist-vendored
+Sources/WIIIII/Resources/** -text
+Sources/WIIIII/Resources/*/LICENSE.txt text eol=lf

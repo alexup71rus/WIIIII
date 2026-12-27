@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+app="$PWD/dist/WIIIII.app"
+if [[ ! -x "$app/Contents/MacOS/WIIIII" ]]; then app="/Applications/WIIIII.app"; fi
+if [[ $# == 0 ]]; then exec open "$app"; fi
+exec "$app/Contents/MacOS/WIIIII" --control "$@"

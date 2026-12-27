@@ -1,0 +1,17 @@
+{
+  "arch": {
+    "source": "RavioliMavioli · CC0 · github.com/LunaTheFoxgirl/archlive2d"
+  },
+  "radium": {
+    "source": "puercatena · CC0 · puercatena.itch.io/radium-model",
+    "url": "https://github.com/alexup71rus/WIIIII/releases/download/v1.0.0/WIIIII-Radium-v1.zip",
+    "bytes": 16874563,
+    "sha256": "53ba7779e455c5b1a9d20dab62f0aa756c880359a3caa2977f035a83516d434b"
+  },
+  "puer": {
+    "source": "puercatena · CC0 · puercatena.itch.io/puer-in-catenis",
+    "url": "https://github.com/alexup71rus/WIIIII/releases/download/v1.0.0/WIIIII-Puer-v1.zip",
+    "bytes": 21033486,
+    "sha256": "36dd002c4b8d8e7561c4e3e98b2b7ae25cb74b0102a5383223fe4b684fd6a910"
+  }
+}

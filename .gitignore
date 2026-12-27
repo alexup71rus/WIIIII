@@ -1,0 +1,16 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+dist/
+node_modules/
+Portable/engine/core.js
+Portable/assets/
+Portable/vendor/
+Portable/out/
+*.log
+Artwork/
+!/.github/
+!/.github/workflows/
+!/.github/workflows/build.yml
